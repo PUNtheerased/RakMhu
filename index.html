@@ -268,7 +268,8 @@ section {
   #present,#ask .us {width:35svh}
   h2 {font-size:1.6rem}
 }
-#contract,#yes {padding:clamp(16px,3svh,30px) clamp(14px,3vw,32px) 10px}
+#contract,#yes {padding-top:clamp(16px,3svh,30px);padding-inline:clamp(14px,3vw,32px)}
+#contract {padding-bottom:10px}
 #contract h2 {position:relative}
 #contract h2::after {
   content:"";position:absolute;bottom:3px;left:-4%;right:-4%;height:10px;
@@ -295,7 +296,7 @@ section {
 #signName {display:block;cursor:text;padding:10px;text-align:center;font-size:1.5rem}
 #agree {margin-top:18px;font-size:1.05rem;min-height:48px}
 #agree:disabled {background:#e1ebed;box-shadow:none;color:#456071;transform:none;cursor:default;border-color:#95abb3}
-#contract .link,#yes .link {margin-top:7px}
+#contract .link {margin-top:7px}
 #couple {display:block;width:min(72%,26svh,270px);margin:0 auto 6px;user-select:none}
 #promise {margin-top:4px}
 .ourTime {margin-top:clamp(10px,2svh,22px)}
@@ -346,7 +347,8 @@ section {
 .signed {display:flex;gap:7px;justify-content:flex-end;align-items:center;color:var(--teal);font-weight:bold;margin-top:15px}
 @media(max-width:680px) {
   #letter,#saved {padding:20px 12px 10px}
-  #contract,#yes {padding:17px 13px 6px}
+  #contract,#yes {padding-top:17px;padding-inline:13px}
+  #contract {padding-bottom:6px}
   .letterPage {padding:16px 12px 12px;--rule:1.75em}
   .letterPage h2 {font-size:1.45rem}
   #feedback:not(:empty),section .hint {font-size:.86rem;margin-top:12px}
@@ -377,7 +379,8 @@ section {
   #closedGift {width:min(90%,24svh,280px);margin-top:6px}
   .countdownClock {margin-top:10px}
   #openGift {margin-top:12px}
-  #contract,#yes {padding-block:9px 4px}
+  #contract,#yes {padding-top:9px}
+  #contract {padding-bottom:4px}
   .vows {margin-top:8px;padding-bottom:7px}
   .vows li+li {margin-top:4px}
   #drawArea,#signName {height:80px}
@@ -387,7 +390,7 @@ section {
   .elapsed {margin-block:5px}
   .elapsed div {gap:1px;padding-block:5px 3px}
   .gifts {margin-top:10px}
-  #contract .link,#yes .link {margin-top:4px}
+  #contract .link {margin-top:4px}
   #saved {padding-block:12px 4px}
   #preview {width:min(100%,36svh)}
 }
@@ -395,7 +398,8 @@ section {
   #countdown {padding-block:8px 4px}
   #closedGift {width:min(86%,20svh,240px);margin-top:4px}
   #countdown .elapsed b {font-size:1.35rem}
-  #contract,#yes {padding-block:6px 0}
+  #contract,#yes {padding-top:6px}
+  #contract {padding-bottom:0}
   .vowIntro {margin-top:2px}
   #drawArea,#signName {height:68px}
   .vows li {line-height:1.4}
@@ -724,7 +728,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
   </span>
 
 </div>
-<section id="countdown">
+<section id="countdown" hidden>
   <div class="year" lang="en"><i></i>Happy New Year 2027<i></i></div>
   <h1 id="countdownTitle" tabindex="-1">นับถอยหลังปีใหม่กับหมู</h1>
   <p id="countdownLead">ของขวัญกล่องนี้จะเปิดได้ตอนขึ้นปีใหม่นะคะะ</p>
@@ -737,7 +741,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
       <div><b>00</b>วินาที</div>
     </div>
   </div>
-  <button class="primary" id="openGift" data-go="start" disabled>รอเปิดของขวัญ</button>
+  <button class="primary" id="openGift" data-go="yes" disabled>รอเปิดของขวัญ</button>
 </section>
 <section id="start" hidden>
   <div class="intro">
@@ -786,7 +790,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
   <button id="agree" class="primary" disabled>ตกลงตามสัญญา <svg class="heart" aria-hidden="true"><use href="#love"/></svg></button>
   <button class="link" data-go="ask">กลับไปหน้าคำถาม</button>
 </section>
-<section id="yes" hidden>
+<section id="yes">
   <img id="couple" alt="น้องหมูกับฮังเกียวดงกอดหัวใจดวงเดียวกัน">
   <h2 tabindex="-1">เย้ มีแฟนแล้ววว!</h2>
   <p id="promise">ขอบคุณที่ยอมเป็นแฟนเค้านะหมู ♡</p>
@@ -798,7 +802,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
       <div><b>00</b>นาที</div>
       <div><b>00</b>วินาที</div>
     </div>
-    <p>เป็นแฟนกันตั้งแต่ <time id="since"></time></p>
+    <p hidden>เป็นแฟนกันตั้งแต่ <time id="since"></time></p>
   </div>
   <div class="gifts">
     <button class="outline" id="readLetter" data-go="letter">
@@ -815,7 +819,6 @@ License-Reference: /usr/share/common-licenses/GPL-3
     </button>
   </div>
   <p id="feedback" role="status"></p>
-  <button class="link" data-go="start">เปิดของขวัญอีกครั้ง</button>
 </section>
 <section id="letter" hidden>
   <div class="letterPage">
@@ -1315,6 +1318,7 @@ function runClock() {
   if ($('#yes').hidden || !togetherSince) return;
   $('#since').dateTime = new Date(togetherSince).toISOString();
   $('#since').textContent = dateFormat.format(togetherSince);
+  $('#since').parentElement.hidden = false;
   function tick() {
     updateClock();
     tickId = setTimeout(tick, 1000 - ((serverNow() - togetherSince) % 1000));
@@ -1375,7 +1379,7 @@ setInterval(() => {
   if (!yearReady && serverOffset !== null && newYearAt - serverNow() > 5000) refreshClock();
 }, 60000);
 setInterval(() => {
-  if (!togetherSince && (!$('#start').hidden || !$('#contract').hidden)) refreshClock();
+  if (!togetherSince && (!$('#yes').hidden || !$('#start').hidden || !$('#contract').hidden)) refreshClock();
 }, 15000);
 agree.onclick = async () => {
   validateSign();
@@ -1496,7 +1500,7 @@ $('#save').onclick = async () => {
     c.fillStyle = '#007872';
     c.font = '700 42px Moo';
     c.textAlign = 'center';
-    c.fillText('วันแรกของเรา · ' + dateFormat.format(togetherSince),476,1186,700);
+    if (togetherSince) c.fillText('วันแรกของเรา · ' + dateFormat.format(togetherSince),476,1186,700);
     // Print one photo from the current background on the keepsake.
     c.save();
     c.translate(891,1182);
